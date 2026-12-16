@@ -1,3 +1,5 @@
+import "./styles.css"
+
 const base = "https://weather.visualcrossing.com/";
 const path = "VisualCrossingWebServices/rest/services/";
 
