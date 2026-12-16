@@ -8,7 +8,6 @@ async function getCurrentWeather(location) {
     if(!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const now = data.currentConditions
-    console.log(now.temp, now.conditions, now.icon);
     displayWeather(now.temp, now.conditions, now.icon);
  }
 
@@ -27,10 +26,11 @@ async function getCurrentWeather(location) {
 
 async function setWeatherIcon(iconName, imgElement) {
     try {
-        const iconModule = await import(`./icons${iconName}.svg`);
+        console.log(iconName);
+        const iconModule = await import(`./icons/${iconName}.svg`);
         imgElement.src = iconModule.default;
-        imgElement.width = '50px'
     } catch (error) {
+        console.log(iconName);
         const fallback = await import("./icons/clear-day.svg");
         imgElement.src = fallback.default;
     }
