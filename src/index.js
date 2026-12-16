@@ -2,11 +2,12 @@ const base = "https://weather.visualcrossing.com/";
 const path = "VisualCrossingWebServices/rest/services/";
 
 async function getCurrentWeather(location) {
-    const response = await fetch(base + path + `timeline/${location}?include=current`);
+    const response = await fetch(base + path + `timeline/${location}?include=current&iconSet=icons1`);
     if(!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const now = data.currentConditions
-    displayWeather(now.temp, now.conditions);
+    console.log(now.temp, now.conditions, now.icon);
+    displayWeather(now.temp, now.conditions, now.icon);
  }
 
 
@@ -15,18 +16,33 @@ async function getCurrentWeather(location) {
     input.addEventListener('keydown', (e) => {
         if(e.key === 'Enter') {
             const text = e.target.value;
-            getCurrentWeather(text);
+            getCurrentWeather(text).catch(console.error);
         }
         
         
     })
- 
 
-function displayWeather(temp, conditions) {
+
+async function setWeatherIcon(iconName, imgElement) {
+    try {
+        const iconModule = await import(`./icons${iconName}.svg`);
+        imgElement.src = iconModule.default;
+        imgElement.width = '50px'
+    } catch (error) {
+        const fallback = await import("./icons/clear-day.svg");
+        imgElement.src = fallback.default;
+    }
+};
+
+function displayWeather(temp, conditions, icon) {
     const display = document.querySelector('.display');
+    display.textContent = "";
 
     const tempDisplay = document.createElement('h1');
-    tempDisplay.textContent = temp;
+    tempDisplay.textContent = `${temp}\u00B0F`;
+
+    const iconsDisplay = document.createElement('img');
+    setWeatherIcon(icon, iconsDisplay);
 
     const conditionsDisplay = document.createElement('h2');
     conditionsDisplay.textContent = conditions;
@@ -39,18 +55,20 @@ function displayWeather(temp, conditions) {
         
         if(isFahrenheit) {
             isFahrenheit = false;
-            temp = (temp - 32) * 5 / 9;
-            tempDisplay.textContent = temp;
+            temp = Math.round((temp - 32) * 5 / 9);
+            tempDisplay.textContent = `${temp}\u00B0C`;
             changeTempBtn.textContent = 'Convert to Fahrenheit';
         }
         else {
             isFahrenheit = true
             temp = (temp * 1.8) + 32
-            tempDisplay.textContent = temp;
+            tempDisplay.textContent = `${temp}\u00B0F`;
             changeTempBtn.textContent = 'Convert to Celsius';
         }
     })
-    display.append(tempDisplay, conditionsDisplay, changeTempBtn);
+    display.append(tempDisplay, iconsDisplay, conditionsDisplay, changeTempBtn);
 
     
-}
+};
+
+

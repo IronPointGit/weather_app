@@ -1,0 +1,61 @@
+* {
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.container {
+    display: grid;
+    padding: 20px;
+    margin: 20px;
+    grid-template-rows: 1fr 1fr;
+    gap: 50px;
+    justify-content: center;
+    background-color: rgba(255, 208, 0, 0.671);
+    border: 5px solid gray;
+    border-radius: 10px;
+}
+
+.container h1 {
+    grid-row: 1;
+}
+
+.searchbar {
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.searchbar label {
+    font-weight: bold;
+}
+.searchbar input {
+    font-size: 24px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 5px solid black
+}
+.display {
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 50px;
+    text-align: center;
+}
+
+.display h1{
+    font-size: 50px;
+}
+
+.display button {
+    border: 5px solid black;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.display img {
+    width: 50px;
+    height: 50px;
+}
