@@ -6,7 +6,7 @@ async function getCurrentWeather(location) {
     if(!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const now = data.currentConditions
-    console.log(now.temp, now.conditions);
+    displayWeather(now.temp, now.conditions);
  }
 
 
@@ -22,3 +22,35 @@ async function getCurrentWeather(location) {
     })
  
 
+function displayWeather(temp, conditions) {
+    const display = document.querySelector('.display');
+
+    const tempDisplay = document.createElement('h1');
+    tempDisplay.textContent = temp;
+
+    const conditionsDisplay = document.createElement('h2');
+    conditionsDisplay.textContent = conditions;
+
+    const changeTempBtn = document.createElement('button');
+    changeTempBtn.textContent = 'Convert to Celsius';
+
+    let isFahrenheit = true;
+    changeTempBtn.addEventListener('click', () => {
+        
+        if(isFahrenheit) {
+            isFahrenheit = false;
+            temp = (temp - 32) * 5 / 9;
+            tempDisplay.textContent = temp;
+            changeTempBtn.textContent = 'Convert to Fahrenheit';
+        }
+        else {
+            isFahrenheit = true
+            temp = (temp * 1.8) + 32
+            tempDisplay.textContent = temp;
+            changeTempBtn.textContent = 'Convert to Celsius';
+        }
+    })
+    display.append(tempDisplay, conditionsDisplay, changeTempBtn);
+
+    
+}
